@@ -68,6 +68,15 @@ void test(int n, int m, bool sparse) {
 }
 
 void Nyaan::solve() {
+  {
+    // double では 49 * (1 / 49.0) がちょうど 1 にならない
+    vector<vector<double>> a{{49, 0}, {1, 1}};
+    auto b = a;
+    GaussElimination(a);
+    assert(a[1][0] == 0);
+    GaussElimination(b, 2, true);
+    assert(b[0][0] == 1 && b[1][0] == 0);
+  }
   rep(i, TEN(5)) test(randint(1, 17), randint(1, 17), rng() % 2 == 1);
 
   int a, b;

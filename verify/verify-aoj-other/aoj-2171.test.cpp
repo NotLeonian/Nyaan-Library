@@ -28,7 +28,7 @@ void q() {
     VV<double> m(N, V<double>(N));
     V<double> b(N);
     rep(i, N) {
-      if (i == T) {
+      if (i == T || d[i] == -1) {
         m[i][i] = 1;
         continue;
       }
