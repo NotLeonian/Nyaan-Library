@@ -64,18 +64,8 @@ void verify() {
   int size1 = 100;
   int size2 = 10;
 
-  vector<int> xs(size1);
-  for (int i = 0; i < size1; i++) {
-    do {
-      xs[i] = rng() % 998244353;
-      int c = true;
-      for (int j = 0; j < i; j++) {
-        if (!c) break;
-        if (xs[j] == xs[i]) c = false;
-      }
-      if (!c) continue;
-    } while (0);
-  }
+  auto xs = randset(0, mint::get_mod(), size1);
+  randshf(xs);
 
   for (int i = 0; i < size1; i++) {
     mint m = xs[i];
