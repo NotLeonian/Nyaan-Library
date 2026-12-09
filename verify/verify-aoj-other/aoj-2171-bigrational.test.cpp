@@ -20,7 +20,7 @@ double calc(int N, int s, int t, vl q, vvi A) {
   VV<T> m(N, V<T>(N));
   V<T> b(N);
   rep(i, N) {
-    if (i == t) {
+    if (i == t || d[i] == -1) {
       m[i][i] = 1;
       continue;
     }
@@ -52,6 +52,12 @@ double calc(int N, int s, int t, vl q, vvi A) {
 }
 
 void test() {
+  {
+    // 始点・終点とは別に、終点に到達できない 2 頂点の連結成分がある
+    vvi A{{0, 3, 0, 0}, {3, 0, 0, 0}, {0, 0, 0, 1}, {0, 0, 1, 0}};
+    assert(calc<double>(4, 0, 1, vl(4), A) == 3);
+    assert(calc<BigRational>(4, 0, 1, vl(4), A) == 3);
+  }
   rep(t, 500) {
     int N = rng(2, 30);
     int S = -1, T = -1;

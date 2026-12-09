@@ -29,16 +29,19 @@ std::pair<int, T> GaussElimination(vector<vector<T>> &a, int pivot_end = -1,
     }
     if (rank != idx) det = -det, swap(a[rank], a[idx]);
     det *= a[rank][j];
+    // 丸め誤差を残さないために、ピボット列の 1 と 0 は直接代入
     if (diagonalize && a[rank][j] != T(1)) {
       T coeff = T(1) / a[rank][j];
-      for (int k = j; k < W; k++) a[rank][k] *= coeff;
+      a[rank][j] = 1;
+      for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;
     }
     int is = diagonalize ? 0 : rank + 1;
     for (int i = is; i < H; i++) {
       if (i == rank) continue;
       if (a[i][j] != T(0)) {
         T coeff = a[i][j] / a[rank][j];
-        for (int k = j; k < W; k++) a[i][k] -= a[rank][k] * coeff;
+        a[i][j] = 0;
+        for (int k = j + 1; k < W; k++) a[i][k] -= a[rank][k] * coeff;
       }
     }
     rank++;
