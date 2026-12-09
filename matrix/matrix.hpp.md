@@ -74,27 +74,30 @@ data:
     \ idx = -1;\n    for (int i = rank; i < H; i++) {\n      if (a[i][j] != T(0))\
     \ {\n        idx = i;\n        break;\n      }\n    }\n    if (idx == -1) {\n\
     \      det = 0;\n      continue;\n    }\n    if (rank != idx) det = -det, swap(a[rank],\
-    \ a[idx]);\n    det *= a[rank][j];\n    if (diagonalize && a[rank][j] != T(1))\
-    \ {\n      T coeff = T(1) / a[rank][j];\n      for (int k = j; k < W; k++) a[rank][k]\
-    \ *= coeff;\n    }\n    int is = diagonalize ? 0 : rank + 1;\n    for (int i =\
-    \ is; i < H; i++) {\n      if (i == rank) continue;\n      if (a[i][j] != T(0))\
-    \ {\n        T coeff = a[i][j] / a[rank][j];\n        for (int k = j; k < W; k++)\
-    \ a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n  }\n  return make_pair(rank,\
-    \ det);\n}\n#line 4 \"matrix/inverse-matrix.hpp\"\n\ntemplate <typename mint>\n\
-    vector<vector<mint>> inverse_matrix(const vector<vector<mint>>& a) {\n  int N\
-    \ = a.size();\n  assert(N > 0);\n  assert(N == (int)a[0].size());\n\n  vector<vector<mint>>\
-    \ m(N, vector<mint>(2 * N));\n  for (int i = 0; i < N; i++) {\n    copy(begin(a[i]),\
-    \ end(a[i]), begin(m[i]));\n    m[i][N + i] = 1;\n  }\n\n  auto [rank, det] =\
-    \ GaussElimination(m, N, true);\n  if (rank != N) return {};\n\n  vector<vector<mint>>\
-    \ b(N);\n  for (int i = 0; i < N; i++) {\n    copy(begin(m[i]) + N, end(m[i]),\
-    \ back_inserter(b[i]));\n  }\n  return b;\n}\n#line 4 \"matrix/matrix.hpp\"\n\n\
-    template <class T>\nstruct Matrix {\n  vector<vector<T> > A;\n\n  Matrix() = default;\n\
-    \  Matrix(int n, int m) : A(n, vector<T>(m, T())) {}\n  Matrix(int n) : A(n, vector<T>(n,\
-    \ T())){};\n\n  int H() const { return A.size(); }\n\n  int W() const { return\
-    \ A[0].size(); }\n\n  int size() const { return A.size(); }\n\n  inline const\
-    \ vector<T> &operator[](int k) const { return A[k]; }\n\n  inline vector<T> &operator[](int\
-    \ k) { return A[k]; }\n\n  static Matrix I(int n) {\n    Matrix mat(n);\n    for\
-    \ (int i = 0; i < n; i++) mat[i][i] = 1;\n    return (mat);\n  }\n\n  Matrix &operator+=(const\
+    \ a[idx]);\n    det *= a[rank][j];\n    // \u4E38\u3081\u8AA4\u5DEE\u3092\u6B8B\
+    \u3055\u306A\u3044\u305F\u3081\u306B\u3001\u30D4\u30DC\u30C3\u30C8\u5217\u306E\
+    \ 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\u5165\n    if (diagonalize && a[rank][j]\
+    \ != T(1)) {\n      T coeff = T(1) / a[rank][j];\n      a[rank][j] = 1;\n    \
+    \  for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize\
+    \ ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n\
+    \      if (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n     \
+    \   a[i][j] = 0;\n        for (int k = j + 1; k < W; k++) a[i][k] -= a[rank][k]\
+    \ * coeff;\n      }\n    }\n    rank++;\n  }\n  return make_pair(rank, det);\n\
+    }\n#line 4 \"matrix/inverse-matrix.hpp\"\n\ntemplate <typename mint>\nvector<vector<mint>>\
+    \ inverse_matrix(const vector<vector<mint>>& a) {\n  int N = a.size();\n  assert(N\
+    \ > 0);\n  assert(N == (int)a[0].size());\n\n  vector<vector<mint>> m(N, vector<mint>(2\
+    \ * N));\n  for (int i = 0; i < N; i++) {\n    copy(begin(a[i]), end(a[i]), begin(m[i]));\n\
+    \    m[i][N + i] = 1;\n  }\n\n  auto [rank, det] = GaussElimination(m, N, true);\n\
+    \  if (rank != N) return {};\n\n  vector<vector<mint>> b(N);\n  for (int i = 0;\
+    \ i < N; i++) {\n    copy(begin(m[i]) + N, end(m[i]), back_inserter(b[i]));\n\
+    \  }\n  return b;\n}\n#line 4 \"matrix/matrix.hpp\"\n\ntemplate <class T>\nstruct\
+    \ Matrix {\n  vector<vector<T> > A;\n\n  Matrix() = default;\n  Matrix(int n,\
+    \ int m) : A(n, vector<T>(m, T())) {}\n  Matrix(int n) : A(n, vector<T>(n, T())){};\n\
+    \n  int H() const { return A.size(); }\n\n  int W() const { return A[0].size();\
+    \ }\n\n  int size() const { return A.size(); }\n\n  inline const vector<T> &operator[](int\
+    \ k) const { return A[k]; }\n\n  inline vector<T> &operator[](int k) { return\
+    \ A[k]; }\n\n  static Matrix I(int n) {\n    Matrix mat(n);\n    for (int i =\
+    \ 0; i < n; i++) mat[i][i] = 1;\n    return (mat);\n  }\n\n  Matrix &operator+=(const\
     \ Matrix &B) {\n    int n = H(), m = W();\n    assert(n == B.H() && m == B.W());\n\
     \    for (int i = 0; i < n; i++)\n      for (int j = 0; j < m; j++) (*this)[i][j]\
     \ += B[i][j];\n    return (*this);\n  }\n\n  Matrix &operator-=(const Matrix &B)\
@@ -191,7 +194,7 @@ data:
   - matrix/polynomial-matrix-prefix-prod.hpp
   - matrix/matrix-tree.hpp
   - matrix/polynomial-matrix-determinant.hpp
-  timestamp: '2024-05-03 21:06:15+09:00'
+  timestamp: '2026-12-09 13:20:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-unit-test/debug.test.cpp

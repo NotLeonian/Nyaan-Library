@@ -832,12 +832,15 @@ data:
     \ i++) {\n      if (a[i][j] != T(0)) {\n        idx = i;\n        break;\n   \
     \   }\n    }\n    if (idx == -1) {\n      det = 0;\n      continue;\n    }\n \
     \   if (rank != idx) det = -det, swap(a[rank], a[idx]);\n    det *= a[rank][j];\n\
-    \    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
-    \      for (int k = j; k < W; k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize\
-    \ ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n\
-    \      if (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n     \
-    \   for (int k = j; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n\
-    \    rank++;\n  }\n  return make_pair(rank, det);\n}\n#line 4 \"matrix/linear-equation.hpp\"\
+    \    // \u4E38\u3081\u8AA4\u5DEE\u3092\u6B8B\u3055\u306A\u3044\u305F\u3081\u306B\
+    \u3001\u30D4\u30DC\u30C3\u30C8\u5217\u306E 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\
+    \u5165\n    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
+    \      a[rank][j] = 1;\n      for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n\
+    \    }\n    int is = diagonalize ? 0 : rank + 1;\n    for (int i = is; i < H;\
+    \ i++) {\n      if (i == rank) continue;\n      if (a[i][j] != T(0)) {\n     \
+    \   T coeff = a[i][j] / a[rank][j];\n        a[i][j] = 0;\n        for (int k\
+    \ = j + 1; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n\
+    \  }\n  return make_pair(rank, det);\n}\n#line 4 \"matrix/linear-equation.hpp\"\
     \n\n// \u89E3\u304C\u5B58\u5728\u3059\u308B\u5834\u5408\u306F, \u89E3\u304C v\
     \ + C_1 w_1 + ... + C_k w_k \u3068\u8868\u305B\u308B\u3068\u3057\u3066\n// (v,\
     \ w_1, ..., w_k) \u3092\u8FD4\u3059\n// \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\
@@ -858,23 +861,27 @@ data:
     \ t, vl q, vvi A) {\n  WeightedGraph<int> g(N);\n  rep(i, N) rep(j, N) if (A[i][j])\
     \ g[i].emplace_back(i, j, A[i][j]);\n  vi d = dijkstra(g, t);\n  if (d[s] == -1)\
     \ return -1;\n  VV<T> m(N, V<T>(N));\n  V<T> b(N);\n  rep(i, N) {\n    if (i ==\
-    \ t) {\n      m[i][i] = 1;\n      continue;\n    }\n    vi dst;\n    if (q[i])\
-    \ {\n      rep(j, N) {\n        if (A[i][j] and d[i] == d[j] + A[i][j]) dst.push_back(j);\n\
-    \      }\n    } else {\n      rep(j, N) {\n        if (A[i][j]) dst.push_back(j);\n\
-    \      }\n    }\n    ll num = sz(dst);\n    each(j, dst) {\n      m[i][j] += T(1)\
-    \ / num;\n      b[i] -= T(A[i][j]) / num;\n    }\n    m[i][i] -= 1;\n  }\n  auto\
-    \ anss = LinearEquation(m, b);\n  assert(sz(anss) >= 1);\n  auto ans = anss[0];\n\
-    \  if constexpr (is_same_v<T, double>) {\n    return ans[s];\n  } else {\n   \
-    \ return to_double(ans[s]);\n  }\n}\n\nvoid test() {\n  rep(t, 500) {\n    int\
-    \ N = rng(2, 30);\n    int S = -1, T = -1;\n    do {\n      S = rng(0, N - 1);\n\
-    \      T = rng(0, N - 1);\n    } while (S == T);\n    vl q(N);\n    each(x, q)\
-    \ x = rng(0, 1);\n    vvi A(N, vi(N));\n    rep(i, N) rep(j, i) A[j][i] = A[i][j]\
-    \ = rng(0, 10) ? rng(1, 10) : 0;\n    double a1 = calc<double>(N, S, T, q, A);\n\
-    \    double a2 = calc<BigRational>(N, S, T, q, A);\n    double error = abs(a1\
-    \ - a2) / max(1.0, a2);\n    assert(error < 1e-10);\n  }\n}\n\nvoid q() {\n  test();\n\
-    \  cerr << \"OK\" << endl;\n\n  int a, b;\n  cin >> a >> b;\n  cout << a + b <<\
-    \ endl;\n}\n\nvoid Nyaan::solve() {\n  int t = 1;\n  // in(t);\n  while (t--)\
-    \ q();\n}\n"
+    \ t || d[i] == -1) {\n      m[i][i] = 1;\n      continue;\n    }\n    vi dst;\n\
+    \    if (q[i]) {\n      rep(j, N) {\n        if (A[i][j] and d[i] == d[j] + A[i][j])\
+    \ dst.push_back(j);\n      }\n    } else {\n      rep(j, N) {\n        if (A[i][j])\
+    \ dst.push_back(j);\n      }\n    }\n    ll num = sz(dst);\n    each(j, dst) {\n\
+    \      m[i][j] += T(1) / num;\n      b[i] -= T(A[i][j]) / num;\n    }\n    m[i][i]\
+    \ -= 1;\n  }\n  auto anss = LinearEquation(m, b);\n  assert(sz(anss) >= 1);\n\
+    \  auto ans = anss[0];\n  if constexpr (is_same_v<T, double>) {\n    return ans[s];\n\
+    \  } else {\n    return to_double(ans[s]);\n  }\n}\n\nvoid test() {\n  {\n   \
+    \ // \u59CB\u70B9\u30FB\u7D42\u70B9\u3068\u306F\u5225\u306B\u3001\u7D42\u70B9\u306B\
+    \u5230\u9054\u3067\u304D\u306A\u3044 2 \u9802\u70B9\u306E\u9023\u7D50\u6210\u5206\
+    \u304C\u3042\u308B\u5834\u5408\n    vvi A{{0, 3, 0, 0}, {3, 0, 0, 0}, {0, 0, 0,\
+    \ 1}, {0, 0, 1, 0}};\n    assert(calc<double>(4, 0, 1, vl(4), A) == 3);\n    assert(calc<BigRational>(4,\
+    \ 0, 1, vl(4), A) == 3);\n  }\n  rep(t, 500) {\n    int N = rng(2, 30);\n    int\
+    \ S = -1, T = -1;\n    do {\n      S = rng(0, N - 1);\n      T = rng(0, N - 1);\n\
+    \    } while (S == T);\n    vl q(N);\n    each(x, q) x = rng(0, 1);\n    vvi A(N,\
+    \ vi(N));\n    rep(i, N) rep(j, i) A[j][i] = A[i][j] = rng(0, 10) ? rng(1, 10)\
+    \ : 0;\n    double a1 = calc<double>(N, S, T, q, A);\n    double a2 = calc<BigRational>(N,\
+    \ S, T, q, A);\n    double error = abs(a1 - a2) / max(1.0, a2);\n    assert(error\
+    \ < 1e-10);\n  }\n}\n\nvoid q() {\n  test();\n  cerr << \"OK\" << endl;\n\n  int\
+    \ a, b;\n  cin >> a >> b;\n  cout << a + b << endl;\n}\n\nvoid Nyaan::solve()\
+    \ {\n  int t = 1;\n  // in(t);\n  while (t--) q();\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n\n// \u5B9F\u884C\
     \u6642\u9593\u306E\u554F\u984C\u304B\u3089\u9069\u5F53\u306A\u30E9\u30F3\u30C0\
     \u30E0\u30B1\u30FC\u30B9\u3067 test \u3059\u308B\n#include \"../../template/template.hpp\"\
@@ -884,23 +891,27 @@ data:
     \ t, vl q, vvi A) {\n  WeightedGraph<int> g(N);\n  rep(i, N) rep(j, N) if (A[i][j])\
     \ g[i].emplace_back(i, j, A[i][j]);\n  vi d = dijkstra(g, t);\n  if (d[s] == -1)\
     \ return -1;\n  VV<T> m(N, V<T>(N));\n  V<T> b(N);\n  rep(i, N) {\n    if (i ==\
-    \ t) {\n      m[i][i] = 1;\n      continue;\n    }\n    vi dst;\n    if (q[i])\
-    \ {\n      rep(j, N) {\n        if (A[i][j] and d[i] == d[j] + A[i][j]) dst.push_back(j);\n\
-    \      }\n    } else {\n      rep(j, N) {\n        if (A[i][j]) dst.push_back(j);\n\
-    \      }\n    }\n    ll num = sz(dst);\n    each(j, dst) {\n      m[i][j] += T(1)\
-    \ / num;\n      b[i] -= T(A[i][j]) / num;\n    }\n    m[i][i] -= 1;\n  }\n  auto\
-    \ anss = LinearEquation(m, b);\n  assert(sz(anss) >= 1);\n  auto ans = anss[0];\n\
-    \  if constexpr (is_same_v<T, double>) {\n    return ans[s];\n  } else {\n   \
-    \ return to_double(ans[s]);\n  }\n}\n\nvoid test() {\n  rep(t, 500) {\n    int\
-    \ N = rng(2, 30);\n    int S = -1, T = -1;\n    do {\n      S = rng(0, N - 1);\n\
-    \      T = rng(0, N - 1);\n    } while (S == T);\n    vl q(N);\n    each(x, q)\
-    \ x = rng(0, 1);\n    vvi A(N, vi(N));\n    rep(i, N) rep(j, i) A[j][i] = A[i][j]\
-    \ = rng(0, 10) ? rng(1, 10) : 0;\n    double a1 = calc<double>(N, S, T, q, A);\n\
-    \    double a2 = calc<BigRational>(N, S, T, q, A);\n    double error = abs(a1\
-    \ - a2) / max(1.0, a2);\n    assert(error < 1e-10);\n  }\n}\n\nvoid q() {\n  test();\n\
-    \  cerr << \"OK\" << endl;\n\n  int a, b;\n  cin >> a >> b;\n  cout << a + b <<\
-    \ endl;\n}\n\nvoid Nyaan::solve() {\n  int t = 1;\n  // in(t);\n  while (t--)\
-    \ q();\n}\n"
+    \ t || d[i] == -1) {\n      m[i][i] = 1;\n      continue;\n    }\n    vi dst;\n\
+    \    if (q[i]) {\n      rep(j, N) {\n        if (A[i][j] and d[i] == d[j] + A[i][j])\
+    \ dst.push_back(j);\n      }\n    } else {\n      rep(j, N) {\n        if (A[i][j])\
+    \ dst.push_back(j);\n      }\n    }\n    ll num = sz(dst);\n    each(j, dst) {\n\
+    \      m[i][j] += T(1) / num;\n      b[i] -= T(A[i][j]) / num;\n    }\n    m[i][i]\
+    \ -= 1;\n  }\n  auto anss = LinearEquation(m, b);\n  assert(sz(anss) >= 1);\n\
+    \  auto ans = anss[0];\n  if constexpr (is_same_v<T, double>) {\n    return ans[s];\n\
+    \  } else {\n    return to_double(ans[s]);\n  }\n}\n\nvoid test() {\n  {\n   \
+    \ // \u59CB\u70B9\u30FB\u7D42\u70B9\u3068\u306F\u5225\u306B\u3001\u7D42\u70B9\u306B\
+    \u5230\u9054\u3067\u304D\u306A\u3044 2 \u9802\u70B9\u306E\u9023\u7D50\u6210\u5206\
+    \u304C\u3042\u308B\u5834\u5408\n    vvi A{{0, 3, 0, 0}, {3, 0, 0, 0}, {0, 0, 0,\
+    \ 1}, {0, 0, 1, 0}};\n    assert(calc<double>(4, 0, 1, vl(4), A) == 3);\n    assert(calc<BigRational>(4,\
+    \ 0, 1, vl(4), A) == 3);\n  }\n  rep(t, 500) {\n    int N = rng(2, 30);\n    int\
+    \ S = -1, T = -1;\n    do {\n      S = rng(0, N - 1);\n      T = rng(0, N - 1);\n\
+    \    } while (S == T);\n    vl q(N);\n    each(x, q) x = rng(0, 1);\n    vvi A(N,\
+    \ vi(N));\n    rep(i, N) rep(j, i) A[j][i] = A[i][j] = rng(0, 10) ? rng(1, 10)\
+    \ : 0;\n    double a1 = calc<double>(N, S, T, q, A);\n    double a2 = calc<BigRational>(N,\
+    \ S, T, q, A);\n    double error = abs(a1 - a2) / max(1.0, a2);\n    assert(error\
+    \ < 1e-10);\n  }\n}\n\nvoid q() {\n  test();\n  cerr << \"OK\" << endl;\n\n  int\
+    \ a, b;\n  cin >> a >> b;\n  cout << a + b << endl;\n}\n\nvoid Nyaan::solve()\
+    \ {\n  int t = 1;\n  // in(t);\n  while (t--) q();\n}\n"
   dependsOn:
   - template/template.hpp
   - template/util.hpp
@@ -926,7 +937,7 @@ data:
   isVerificationFile: true
   path: verify/verify-aoj-other/aoj-2171-bigrational.test.cpp
   requiredBy: []
-  timestamp: '2026-06-27 14:52:13+09:00'
+  timestamp: '2026-12-09 13:20:50+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-aoj-other/aoj-2171-bigrational.test.cpp

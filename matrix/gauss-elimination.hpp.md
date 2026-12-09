@@ -93,13 +93,16 @@ data:
     \ idx = -1;\n    for (int i = rank; i < H; i++) {\n      if (a[i][j] != T(0))\
     \ {\n        idx = i;\n        break;\n      }\n    }\n    if (idx == -1) {\n\
     \      det = 0;\n      continue;\n    }\n    if (rank != idx) det = -det, swap(a[rank],\
-    \ a[idx]);\n    det *= a[rank][j];\n    if (diagonalize && a[rank][j] != T(1))\
-    \ {\n      T coeff = T(1) / a[rank][j];\n      for (int k = j; k < W; k++) a[rank][k]\
-    \ *= coeff;\n    }\n    int is = diagonalize ? 0 : rank + 1;\n    for (int i =\
-    \ is; i < H; i++) {\n      if (i == rank) continue;\n      if (a[i][j] != T(0))\
-    \ {\n        T coeff = a[i][j] / a[rank][j];\n        for (int k = j; k < W; k++)\
-    \ a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n  }\n  return make_pair(rank,\
-    \ det);\n}\n"
+    \ a[idx]);\n    det *= a[rank][j];\n    // \u4E38\u3081\u8AA4\u5DEE\u3092\u6B8B\
+    \u3055\u306A\u3044\u305F\u3081\u306B\u3001\u30D4\u30DC\u30C3\u30C8\u5217\u306E\
+    \ 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\u5165\n    if (diagonalize && a[rank][j]\
+    \ != T(1)) {\n      T coeff = T(1) / a[rank][j];\n      a[rank][j] = 1;\n    \
+    \  for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize\
+    \ ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n\
+    \      if (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n     \
+    \   a[i][j] = 0;\n        for (int k = j + 1; k < W; k++) a[i][k] -= a[rank][k]\
+    \ * coeff;\n      }\n    }\n    rank++;\n  }\n  return make_pair(rank, det);\n\
+    }\n"
   code: "#pragma once\n\n#include <utility>\n#include <vector>\nusing namespace std;\n\
     \n// {rank, det(\u975E\u6B63\u65B9\u884C\u5217\u306E\u5834\u5408\u306F\u672A\u5B9A\
     \u7FA9)} \u3092\u8FD4\u3059\n// \u578B\u304C double \u3084 Rational \u3067\u3082\
@@ -112,12 +115,15 @@ data:
     \ i++) {\n      if (a[i][j] != T(0)) {\n        idx = i;\n        break;\n   \
     \   }\n    }\n    if (idx == -1) {\n      det = 0;\n      continue;\n    }\n \
     \   if (rank != idx) det = -det, swap(a[rank], a[idx]);\n    det *= a[rank][j];\n\
-    \    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
-    \      for (int k = j; k < W; k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize\
-    \ ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n\
-    \      if (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n     \
-    \   for (int k = j; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n\
-    \    rank++;\n  }\n  return make_pair(rank, det);\n}\n"
+    \    // \u4E38\u3081\u8AA4\u5DEE\u3092\u6B8B\u3055\u306A\u3044\u305F\u3081\u306B\
+    \u3001\u30D4\u30DC\u30C3\u30C8\u5217\u306E 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\
+    \u5165\n    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
+    \      a[rank][j] = 1;\n      for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n\
+    \    }\n    int is = diagonalize ? 0 : rank + 1;\n    for (int i = is; i < H;\
+    \ i++) {\n      if (i == rank) continue;\n      if (a[i][j] != T(0)) {\n     \
+    \   T coeff = a[i][j] / a[rank][j];\n        a[i][j] = 0;\n        for (int k\
+    \ = j + 1; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n\
+    \  }\n  return make_pair(rank, det);\n}\n"
   dependsOn: []
   isVerificationFile: false
   path: matrix/gauss-elimination.hpp
@@ -129,7 +135,7 @@ data:
   - matrix/polynomial-matrix-determinant.hpp
   - matrix/inverse-matrix.hpp
   - matrix/linear-equation.hpp
-  timestamp: '2024-05-03 21:06:15+09:00'
+  timestamp: '2026-12-09 13:20:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-aoj-other/aoj-2171.test.cpp

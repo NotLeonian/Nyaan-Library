@@ -35,12 +35,15 @@ data:
     \ i++) {\n      if (a[i][j] != T(0)) {\n        idx = i;\n        break;\n   \
     \   }\n    }\n    if (idx == -1) {\n      det = 0;\n      continue;\n    }\n \
     \   if (rank != idx) det = -det, swap(a[rank], a[idx]);\n    det *= a[rank][j];\n\
-    \    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
-    \      for (int k = j; k < W; k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize\
-    \ ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n\
-    \      if (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n     \
-    \   for (int k = j; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n\
-    \    rank++;\n  }\n  return make_pair(rank, det);\n}\n#line 2 \"modint/montgomery-modint.hpp\"\
+    \    // \u4E38\u3081\u8AA4\u5DEE\u3092\u6B8B\u3055\u306A\u3044\u305F\u3081\u306B\
+    \u3001\u30D4\u30DC\u30C3\u30C8\u5217\u306E 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\
+    \u5165\n    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
+    \      a[rank][j] = 1;\n      for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n\
+    \    }\n    int is = diagonalize ? 0 : rank + 1;\n    for (int i = is; i < H;\
+    \ i++) {\n      if (i == rank) continue;\n      if (a[i][j] != T(0)) {\n     \
+    \   T coeff = a[i][j] / a[rank][j];\n        a[i][j] = 0;\n        for (int k\
+    \ = j + 1; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n\
+    \  }\n  return make_pair(rank, det);\n}\n#line 2 \"modint/montgomery-modint.hpp\"\
     \n\n#include <cstdint>\n#line 5 \"modint/montgomery-modint.hpp\"\n\ntemplate <uint32_t\
     \ mod>\nstruct LazyMontgomeryModInt {\n  using mint = LazyMontgomeryModInt;\n\
     \  using i32 = int32_t;\n  using u32 = uint32_t;\n  using u64 = uint64_t;\n\n\
@@ -130,7 +133,7 @@ data:
   isVerificationFile: true
   path: verify/verify-unit-test/inverse-matrix.test.cpp
   requiredBy: []
-  timestamp: '2026-06-06 19:38:56+09:00'
+  timestamp: '2026-12-09 13:20:50+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-unit-test/inverse-matrix.test.cpp

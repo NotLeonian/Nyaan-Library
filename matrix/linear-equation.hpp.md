@@ -47,29 +47,32 @@ data:
     \ j++) {\n    int idx = -1;\n    for (int i = rank; i < H; i++) {\n      if (a[i][j]\
     \ != T(0)) {\n        idx = i;\n        break;\n      }\n    }\n    if (idx ==\
     \ -1) {\n      det = 0;\n      continue;\n    }\n    if (rank != idx) det = -det,\
-    \ swap(a[rank], a[idx]);\n    det *= a[rank][j];\n    if (diagonalize && a[rank][j]\
-    \ != T(1)) {\n      T coeff = T(1) / a[rank][j];\n      for (int k = j; k < W;\
-    \ k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize ? 0 : rank + 1;\n\
-    \    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n      if\
-    \ (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n        for (int\
-    \ k = j; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n\
-    \  }\n  return make_pair(rank, det);\n}\n#line 4 \"matrix/linear-equation.hpp\"\
-    \n\n// \u89E3\u304C\u5B58\u5728\u3059\u308B\u5834\u5408\u306F, \u89E3\u304C v\
-    \ + C_1 w_1 + ... + C_k w_k \u3068\u8868\u305B\u308B\u3068\u3057\u3066\n// (v,\
-    \ w_1, ..., w_k) \u3092\u8FD4\u3059\n// \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\
-    \u5834\u5408\u306F\u7A7A\u306E\u30D9\u30AF\u30C8\u30EB\u3092\u8FD4\u3059\n//\n\
-    // double \u3084 Rational \u3067\u3082\u52D5\u304F\u306F\u305A\uFF1F(\u672A\u691C\
-    \u8A3C)\ntemplate <typename T>\nvector<vector<T>> LinearEquation(vector<vector<T>>\
-    \ a, vector<T> b) {\n  int H = a.size(), W = a[0].size();\n  for (int i = 0; i\
-    \ < H; i++) a[i].push_back(b[i]);\n  auto p = GaussElimination(a, W, true);\n\
-    \  int rank = p.first;\n  for (int i = rank; i < H; ++i) {\n    if (a[i][W] !=\
-    \ 0) return vector<vector<T>>{};\n  }\n  vector<vector<T>> res(1, vector<T>(W));\n\
-    \  vector<int> pivot(W, -1);\n  for (int i = 0, j = 0; i < rank; ++i) {\n    while\
-    \ (a[i][j] == 0) ++j;\n    res[0][j] = a[i][W], pivot[j] = i;\n  }\n  for (int\
-    \ j = 0; j < W; ++j) {\n    if (pivot[j] == -1) {\n      vector<T> x(W);\n   \
-    \   x[j] = 1;\n      for (int k = 0; k < j; ++k) {\n        if (pivot[k] != -1)\
-    \ x[k] = -a[pivot[k]][j];\n      }\n      res.push_back(x);\n    }\n  }\n  return\
-    \ res;\n}\n"
+    \ swap(a[rank], a[idx]);\n    det *= a[rank][j];\n    // \u4E38\u3081\u8AA4\u5DEE\
+    \u3092\u6B8B\u3055\u306A\u3044\u305F\u3081\u306B\u3001\u30D4\u30DC\u30C3\u30C8\
+    \u5217\u306E 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\u5165\n    if (diagonalize &&\
+    \ a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n      a[rank][j]\
+    \ = 1;\n      for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n    }\n  \
+    \  int is = diagonalize ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n\
+    \      if (i == rank) continue;\n      if (a[i][j] != T(0)) {\n        T coeff\
+    \ = a[i][j] / a[rank][j];\n        a[i][j] = 0;\n        for (int k = j + 1; k\
+    \ < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n  }\n\
+    \  return make_pair(rank, det);\n}\n#line 4 \"matrix/linear-equation.hpp\"\n\n\
+    // \u89E3\u304C\u5B58\u5728\u3059\u308B\u5834\u5408\u306F, \u89E3\u304C v + C_1\
+    \ w_1 + ... + C_k w_k \u3068\u8868\u305B\u308B\u3068\u3057\u3066\n// (v, w_1,\
+    \ ..., w_k) \u3092\u8FD4\u3059\n// \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
+    \u5408\u306F\u7A7A\u306E\u30D9\u30AF\u30C8\u30EB\u3092\u8FD4\u3059\n//\n// double\
+    \ \u3084 Rational \u3067\u3082\u52D5\u304F\u306F\u305A\uFF1F(\u672A\u691C\u8A3C\
+    )\ntemplate <typename T>\nvector<vector<T>> LinearEquation(vector<vector<T>> a,\
+    \ vector<T> b) {\n  int H = a.size(), W = a[0].size();\n  for (int i = 0; i <\
+    \ H; i++) a[i].push_back(b[i]);\n  auto p = GaussElimination(a, W, true);\n  int\
+    \ rank = p.first;\n  for (int i = rank; i < H; ++i) {\n    if (a[i][W] != 0) return\
+    \ vector<vector<T>>{};\n  }\n  vector<vector<T>> res(1, vector<T>(W));\n  vector<int>\
+    \ pivot(W, -1);\n  for (int i = 0, j = 0; i < rank; ++i) {\n    while (a[i][j]\
+    \ == 0) ++j;\n    res[0][j] = a[i][W], pivot[j] = i;\n  }\n  for (int j = 0; j\
+    \ < W; ++j) {\n    if (pivot[j] == -1) {\n      vector<T> x(W);\n      x[j] =\
+    \ 1;\n      for (int k = 0; k < j; ++k) {\n        if (pivot[k] != -1) x[k] =\
+    \ -a[pivot[k]][j];\n      }\n      res.push_back(x);\n    }\n  }\n  return res;\n\
+    }\n"
   code: "#pragma once\n\n#include \"gauss-elimination.hpp\"\n\n// \u89E3\u304C\u5B58\
     \u5728\u3059\u308B\u5834\u5408\u306F, \u89E3\u304C v + C_1 w_1 + ... + C_k w_k\
     \ \u3068\u8868\u305B\u308B\u3068\u3057\u3066\n// (v, w_1, ..., w_k) \u3092\u8FD4\
@@ -92,7 +95,7 @@ data:
   path: matrix/linear-equation.hpp
   requiredBy:
   - fps/find-p-recursive.hpp
-  timestamp: '2024-05-03 21:06:15+09:00'
+  timestamp: '2026-12-09 13:20:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-aoj-other/aoj-2171.test.cpp

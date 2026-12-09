@@ -258,12 +258,15 @@ data:
     \ i++) {\n      if (a[i][j] != T(0)) {\n        idx = i;\n        break;\n   \
     \   }\n    }\n    if (idx == -1) {\n      det = 0;\n      continue;\n    }\n \
     \   if (rank != idx) det = -det, swap(a[rank], a[idx]);\n    det *= a[rank][j];\n\
-    \    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
-    \      for (int k = j; k < W; k++) a[rank][k] *= coeff;\n    }\n    int is = diagonalize\
-    \ ? 0 : rank + 1;\n    for (int i = is; i < H; i++) {\n      if (i == rank) continue;\n\
-    \      if (a[i][j] != T(0)) {\n        T coeff = a[i][j] / a[rank][j];\n     \
-    \   for (int k = j; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n\
-    \    rank++;\n  }\n  return make_pair(rank, det);\n}\n#line 4 \"matrix/inverse-matrix.hpp\"\
+    \    // \u4E38\u3081\u8AA4\u5DEE\u3092\u6B8B\u3055\u306A\u3044\u305F\u3081\u306B\
+    \u3001\u30D4\u30DC\u30C3\u30C8\u5217\u306E 1 \u3068 0 \u306F\u76F4\u63A5\u4EE3\
+    \u5165\n    if (diagonalize && a[rank][j] != T(1)) {\n      T coeff = T(1) / a[rank][j];\n\
+    \      a[rank][j] = 1;\n      for (int k = j + 1; k < W; k++) a[rank][k] *= coeff;\n\
+    \    }\n    int is = diagonalize ? 0 : rank + 1;\n    for (int i = is; i < H;\
+    \ i++) {\n      if (i == rank) continue;\n      if (a[i][j] != T(0)) {\n     \
+    \   T coeff = a[i][j] / a[rank][j];\n        a[i][j] = 0;\n        for (int k\
+    \ = j + 1; k < W; k++) a[i][k] -= a[rank][k] * coeff;\n      }\n    }\n    rank++;\n\
+    \  }\n  return make_pair(rank, det);\n}\n#line 4 \"matrix/inverse-matrix.hpp\"\
     \n\ntemplate <typename mint>\nvector<vector<mint>> inverse_matrix(const vector<vector<mint>>&\
     \ a) {\n  int N = a.size();\n  assert(N > 0);\n  assert(N == (int)a[0].size());\n\
     \n  vector<vector<mint>> m(N, vector<mint>(2 * N));\n  for (int i = 0; i < N;\
@@ -499,8 +502,12 @@ data:
     \ sol1, sol2;\n  {\n    auto b = a;\n    sol1 = Normal::LinearEquation<mint>(b.A,\
     \ c);\n    // trc(sol1);\n  }\n  {\n    auto b = a;\n    sol2 = Fast::LinearEquation<mint>(b.A,\
     \ c);\n    // trc(sol2);\n  }\n  assert(sol1 == sol2);\n}\n\nvoid Nyaan::solve()\
-    \ {\n  rep(i, TEN(5)) test(randint(1, 17), randint(1, 17), rng() % 2 == 1);\n\n\
-    \  int a, b;\n  cin >> a >> b;\n  cout << a + b << endl;\n}\n"
+    \ {\n  {\n    // double \u3067\u306F 49 * (1 / 49.0) \u304C\u3061\u3087\u3046\u3069\
+    \ 1 \u306B\u306A\u3089\u306A\u3044\n    vector<vector<double>> a{{49, 0}, {1,\
+    \ 1}};\n    auto b = a;\n    GaussElimination(a);\n    assert(a[1][0] == 0);\n\
+    \    GaussElimination(b, 2, true);\n    assert(b[0][0] == 1 && b[1][0] == 0);\n\
+    \  }\n  rep(i, TEN(5)) test(randint(1, 17), randint(1, 17), rng() % 2 == 1);\n\
+    \n  int a, b;\n  cin >> a >> b;\n  cout << a + b << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n//\n#include\
     \ \"../../template/template.hpp\"\n//\n#include \"../../matrix/matrix.hpp\"\n\
     #include \"../../matrix/gauss-elimination.hpp\"\n//\nnamespace Normal {\n#include\
@@ -520,8 +527,12 @@ data:
     \ sol2;\n  {\n    auto b = a;\n    sol1 = Normal::LinearEquation<mint>(b.A, c);\n\
     \    // trc(sol1);\n  }\n  {\n    auto b = a;\n    sol2 = Fast::LinearEquation<mint>(b.A,\
     \ c);\n    // trc(sol2);\n  }\n  assert(sol1 == sol2);\n}\n\nvoid Nyaan::solve()\
-    \ {\n  rep(i, TEN(5)) test(randint(1, 17), randint(1, 17), rng() % 2 == 1);\n\n\
-    \  int a, b;\n  cin >> a >> b;\n  cout << a + b << endl;\n}"
+    \ {\n  {\n    // double \u3067\u306F 49 * (1 / 49.0) \u304C\u3061\u3087\u3046\u3069\
+    \ 1 \u306B\u306A\u3089\u306A\u3044\n    vector<vector<double>> a{{49, 0}, {1,\
+    \ 1}};\n    auto b = a;\n    GaussElimination(a);\n    assert(a[1][0] == 0);\n\
+    \    GaussElimination(b, 2, true);\n    assert(b[0][0] == 1 && b[1][0] == 0);\n\
+    \  }\n  rep(i, TEN(5)) test(randint(1, 17), randint(1, 17), rng() % 2 == 1);\n\
+    \n  int a, b;\n  cin >> a >> b;\n  cout << a + b << endl;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/util.hpp
@@ -541,7 +552,7 @@ data:
   isVerificationFile: true
   path: verify/verify-unit-test/gauss-elimination.test.cpp
   requiredBy: []
-  timestamp: '2026-06-27 14:52:13+09:00'
+  timestamp: '2026-12-09 13:20:50+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-unit-test/gauss-elimination.test.cpp
