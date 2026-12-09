@@ -87,10 +87,10 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-unit-test/enumerate-quotient.test.cpp
-  - verify/verify-yosupo-math/yosupo-sum-of-totient-3.test.cpp
-  - verify/verify-yosupo-math/yosupo-counting-primes-4.test.cpp
-  - verify/verify-yosupo-math/yosupo-enumerate-quotient.test.cpp
   - verify/verify-yosupo-math/yosupo-count-squarefrees.test.cpp
+  - verify/verify-yosupo-math/yosupo-counting-primes-4.test.cpp
+  - verify/verify-yosupo-math/yosupo-sum-of-totient-3.test.cpp
+  - verify/verify-yosupo-math/yosupo-enumerate-quotient.test.cpp
   - verify/verify-yuki/yuki-2262.test.cpp
   - verify/verify-yuki/yuki-2266.test.cpp
 documentation_of: math/enumerate-quotient.hpp

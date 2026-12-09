@@ -139,16 +139,16 @@ data:
   timestamp: '2021-04-26 16:30:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ntt/yosupo-inliner-multiply.test.cpp
-  - verify/verify-yosupo-ntt/yosupo-convolution-ntt-avx2.test.cpp
-  - verify/verify-yosupo-ntt/yosupo-convolution-ntt-sse42.test.cpp
   - verify/verify-unit-test/strassen.test.cpp
   - verify/verify-unit-test/gauss-elimination.test.cpp
-  - verify/verify-yosupo-math/yosupo-determinant.test.cpp
-  - verify/verify-yosupo-math/yosupo-linear-equation.test.cpp
-  - verify/verify-yosupo-math/yosupo-matrix-product-strassen.test.cpp
-  - verify/verify-yosupo-math/yosupo-sparse-determinant.test.cpp
+  - verify/verify-yosupo-ntt/yosupo-convolution-ntt-avx2.test.cpp
+  - verify/verify-yosupo-ntt/yosupo-convolution-ntt-sse42.test.cpp
+  - verify/verify-yosupo-ntt/yosupo-inliner-multiply.test.cpp
   - verify/verify-yosupo-fps/yosupo-composition-fast.test.cpp
+  - verify/verify-yosupo-math/yosupo-matrix-product-strassen.test.cpp
+  - verify/verify-yosupo-math/yosupo-linear-equation.test.cpp
+  - verify/verify-yosupo-math/yosupo-sparse-determinant.test.cpp
+  - verify/verify-yosupo-math/yosupo-determinant.test.cpp
 documentation_of: modint/simd-montgomery.hpp
 layout: document
 redirect_from:

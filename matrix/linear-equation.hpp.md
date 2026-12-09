@@ -99,9 +99,9 @@ data:
   - verify/verify-aoj-other/aoj-2171-bigrational.test.cpp
   - verify/verify-unit-test/p-recursive.test.cpp
   - verify/verify-unit-test/gauss-elimination.test.cpp
+  - verify/verify-yosupo-fps/yosupo-factorial-p-recursive.test.cpp
   - verify/verify-yosupo-math/yosupo-linear-equation-2.test.cpp
   - verify/verify-yuki/yuki-1533.test.cpp
-  - verify/verify-yosupo-fps/yosupo-factorial-p-recursive.test.cpp
 documentation_of: matrix/linear-equation.hpp
 layout: document
 redirect_from:

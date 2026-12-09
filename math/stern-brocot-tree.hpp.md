@@ -150,8 +150,8 @@ data:
   verifiedWith:
   - verify/verify-unit-test/enumerate-convex.test.cpp
   - verify/verify-yosupo-math/yosupo-stern-brocot-tree.test.cpp
-  - verify/verify-yosupo-math/yosupo-stern-brocot-tree-2.test.cpp
   - verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
+  - verify/verify-yosupo-math/yosupo-stern-brocot-tree-2.test.cpp
   - verify/verify-yuki/yuki-2262.test.cpp
   - verify/verify-yuki/yuki-2266.test.cpp
 documentation_of: math/stern-brocot-tree.hpp

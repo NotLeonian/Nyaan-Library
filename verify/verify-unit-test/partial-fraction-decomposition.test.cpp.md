@@ -639,18 +639,15 @@ data:
     \ fps{2, 3, 4}}) {\n    verify_reconstruction(numerator, {{1, 4}});\n    verify_reconstruction(numerator,\
     \ {{1, 4}, {2, 1}});\n  }\n  verify_reconstruction(fps{1}, {{1, 65}, {2, 1}});\n\
     }\n\nvoid verify() {\n  vector<pair<mint, int>> denom;\n  vector<fps> fs;\n\n\
-    \  int size1 = 100;\n  int size2 = 10;\n\n  vector<int> xs(size1);\n  for (int\
-    \ i = 0; i < size1; i++) {\n    do {\n      xs[i] = rng() % 998244353;\n     \
-    \ int c = true;\n      for (int j = 0; j < i; j++) {\n        if (!c) break;\n\
-    \        if (xs[j] == xs[i]) c = false;\n      }\n      if (!c) continue;\n  \
-    \  } while (0);\n  }\n\n  for (int i = 0; i < size1; i++) {\n    mint m = xs[i];\n\
-    \    int d = randint(1, size2);\n    denom.emplace_back(m, d);\n    fps f(d +\
-    \ 1);\n    f[0] = m, f[1] = 1;\n    fs.emplace_back(f.pow(d));\n  }\n  auto pi\
-    \ = Pi(fs);\n\n  fps numerator;\n  vector<pair<mint, vm>> part1;\n  rep(i, size1)\
-    \ {\n    auto [m, d] = denom[i];\n    vm coeff(d);\n    each(x, coeff) x = rng();\n\
-    \    fps f, buf{1};\n    for (int j = d - 1; j >= 0; j--) {\n      f += buf *\
-    \ coeff[j];\n      buf *= fps{m, 1};\n    }\n    numerator += f * (pi / buf);\n\
-    \    part1.emplace_back(m, coeff);\n  }\n\n  auto part2 = PartialFractionDecomposition<mint>(numerator,\
+    \  int size1 = 100;\n  int size2 = 10;\n\n  auto xs = randset(0, mint::get_mod(),\
+    \ size1);\n  randshf(xs);\n\n  for (int i = 0; i < size1; i++) {\n    mint m =\
+    \ xs[i];\n    int d = randint(1, size2);\n    denom.emplace_back(m, d);\n    fps\
+    \ f(d + 1);\n    f[0] = m, f[1] = 1;\n    fs.emplace_back(f.pow(d));\n  }\n  auto\
+    \ pi = Pi(fs);\n\n  fps numerator;\n  vector<pair<mint, vm>> part1;\n  rep(i,\
+    \ size1) {\n    auto [m, d] = denom[i];\n    vm coeff(d);\n    each(x, coeff)\
+    \ x = rng();\n    fps f, buf{1};\n    for (int j = d - 1; j >= 0; j--) {\n   \
+    \   f += buf * coeff[j];\n      buf *= fps{m, 1};\n    }\n    numerator += f *\
+    \ (pi / buf);\n    part1.emplace_back(m, coeff);\n  }\n\n  auto part2 = PartialFractionDecomposition<mint>(numerator,\
     \ denom);\n\n  sort(all(part1),\n       [](auto a, auto b) { return a.first.get()\
     \ < b.first.get(); });\n  sort(all(part2),\n       [](auto a, auto b) { return\
     \ a.first.get() < b.first.get(); });\n\n  assert(part1 == part2);\n}\n\nvoid Nyaan::solve()\
@@ -681,18 +678,15 @@ data:
     \ 4}}) {\n    verify_reconstruction(numerator, {{1, 4}});\n    verify_reconstruction(numerator,\
     \ {{1, 4}, {2, 1}});\n  }\n  verify_reconstruction(fps{1}, {{1, 65}, {2, 1}});\n\
     }\n\nvoid verify() {\n  vector<pair<mint, int>> denom;\n  vector<fps> fs;\n\n\
-    \  int size1 = 100;\n  int size2 = 10;\n\n  vector<int> xs(size1);\n  for (int\
-    \ i = 0; i < size1; i++) {\n    do {\n      xs[i] = rng() % 998244353;\n     \
-    \ int c = true;\n      for (int j = 0; j < i; j++) {\n        if (!c) break;\n\
-    \        if (xs[j] == xs[i]) c = false;\n      }\n      if (!c) continue;\n  \
-    \  } while (0);\n  }\n\n  for (int i = 0; i < size1; i++) {\n    mint m = xs[i];\n\
-    \    int d = randint(1, size2);\n    denom.emplace_back(m, d);\n    fps f(d +\
-    \ 1);\n    f[0] = m, f[1] = 1;\n    fs.emplace_back(f.pow(d));\n  }\n  auto pi\
-    \ = Pi(fs);\n\n  fps numerator;\n  vector<pair<mint, vm>> part1;\n  rep(i, size1)\
-    \ {\n    auto [m, d] = denom[i];\n    vm coeff(d);\n    each(x, coeff) x = rng();\n\
-    \    fps f, buf{1};\n    for (int j = d - 1; j >= 0; j--) {\n      f += buf *\
-    \ coeff[j];\n      buf *= fps{m, 1};\n    }\n    numerator += f * (pi / buf);\n\
-    \    part1.emplace_back(m, coeff);\n  }\n\n  auto part2 = PartialFractionDecomposition<mint>(numerator,\
+    \  int size1 = 100;\n  int size2 = 10;\n\n  auto xs = randset(0, mint::get_mod(),\
+    \ size1);\n  randshf(xs);\n\n  for (int i = 0; i < size1; i++) {\n    mint m =\
+    \ xs[i];\n    int d = randint(1, size2);\n    denom.emplace_back(m, d);\n    fps\
+    \ f(d + 1);\n    f[0] = m, f[1] = 1;\n    fs.emplace_back(f.pow(d));\n  }\n  auto\
+    \ pi = Pi(fs);\n\n  fps numerator;\n  vector<pair<mint, vm>> part1;\n  rep(i,\
+    \ size1) {\n    auto [m, d] = denom[i];\n    vm coeff(d);\n    each(x, coeff)\
+    \ x = rng();\n    fps f, buf{1};\n    for (int j = d - 1; j >= 0; j--) {\n   \
+    \   f += buf * coeff[j];\n      buf *= fps{m, 1};\n    }\n    numerator += f *\
+    \ (pi / buf);\n    part1.emplace_back(m, coeff);\n  }\n\n  auto part2 = PartialFractionDecomposition<mint>(numerator,\
     \ denom);\n\n  sort(all(part1),\n       [](auto a, auto b) { return a.first.get()\
     \ < b.first.get(); });\n  sort(all(part2),\n       [](auto a, auto b) { return\
     \ a.first.get() < b.first.get(); });\n\n  assert(part1 == part2);\n}\n\nvoid Nyaan::solve()\
@@ -718,7 +712,7 @@ data:
   isVerificationFile: true
   path: verify/verify-unit-test/partial-fraction-decomposition.test.cpp
   requiredBy: []
-  timestamp: '2026-11-01 21:20:51+09:00'
+  timestamp: '2026-12-09 12:20:12+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-unit-test/partial-fraction-decomposition.test.cpp

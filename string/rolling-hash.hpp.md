@@ -140,8 +140,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-unit-test/string-search.test.cpp
-  - verify/verify-yosupo-string/yosupo-zalgo-rollinghash.test.cpp
   - verify/verify-yosupo-string/yosupo-enumerate-palindromes-roriha.test.cpp
+  - verify/verify-yosupo-string/yosupo-zalgo-rollinghash.test.cpp
 documentation_of: string/rolling-hash.hpp
 layout: document
 title: Rolling Hash

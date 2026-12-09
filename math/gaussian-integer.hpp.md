@@ -75,8 +75,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-unit-test/enumerate-convex.test.cpp
-  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integer.test.cpp
+  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
 documentation_of: math/gaussian-integer.hpp
 layout: document
 redirect_from:
